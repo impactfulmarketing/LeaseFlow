@@ -1,0 +1,692 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LeaseFlow | Lead-to-Lease Systems Powered by Flow AI</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;600;700&family=Outfit:wght@200;300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --ink: #0F172A;
+      --ink-soft: #1E293B;
+      --paper: #FAF7F2;
+      --white: #FFFFFF;
+      --gold: #C9A227;
+      --gold-soft: #E4C76D;
+      --sage: #2E7D6B;
+      --mist: #ECE7DD;
+      --text: #2D2D2D;
+      --text-light: #6B7280;
+      --line: rgba(15, 23, 42, 0.10);
+      --shadow: rgba(15, 23, 42, 0.08);
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Outfit', sans-serif;
+      color: var(--text);
+      background: var(--paper);
+      overflow-x: hidden;
+    }
+
+    .hero {
+      min-height: 92vh;
+      background:
+        radial-gradient(circle at 20% 15%, rgba(201,162,39,0.16) 0%, transparent 30%),
+        radial-gradient(circle at 85% 80%, rgba(46,125,107,0.16) 0%, transparent 28%),
+        linear-gradient(135deg, var(--ink) 0%, #111827 60%, #151B2E 100%);
+      color: var(--white);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 80px 24px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::after {
+      content: '';
+      position: absolute;
+      inset: auto -10% -30% auto;
+      width: 620px;
+      height: 620px;
+      border: 1px solid rgba(255,255,255,0.06);
+      border-radius: 50%;
+    }
+
+    .container { max-width: 1120px; margin: 0 auto; position: relative; z-index: 1; }
+
+    .brand-lockup {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
+      margin-bottom: 42px;
+    }
+
+    .logo-mark {
+      width: 66px;
+      height: 42px;
+      display: block;
+    }
+
+    .brand-name {
+      font-size: 1.2rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.9);
+    }
+
+    .hero-kicker {
+      text-align: center;
+      color: var(--gold-soft);
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 5px;
+      text-transform: uppercase;
+      margin-bottom: 18px;
+    }
+
+    .hero h1 {
+      font-family: 'Cormorant Garamond', serif;
+      font-weight: 300;
+      font-size: clamp(3.3rem, 8vw, 7.5rem);
+      line-height: 0.96;
+      text-align: center;
+      letter-spacing: -0.04em;
+      max-width: 980px;
+      margin: 0 auto 26px;
+    }
+
+    .hero p {
+      max-width: 760px;
+      margin: 0 auto;
+      text-align: center;
+      font-size: clamp(1rem, 2vw, 1.22rem);
+      line-height: 1.75;
+      color: rgba(255,255,255,0.66);
+      font-weight: 300;
+    }
+
+    .hero-actions {
+      display: flex;
+      justify-content: center;
+      gap: 14px;
+      flex-wrap: wrap;
+      margin-top: 38px;
+    }
+
+    .button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 46px;
+      padding: 0 22px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      text-decoration: none;
+      transition: transform 0.25s ease, background 0.25s ease;
+    }
+    .button.primary { background: var(--gold); color: var(--ink); }
+    .button.secondary { color: var(--white); border: 1px solid rgba(255,255,255,0.22); }
+    .button:hover { transform: translateY(-2px); }
+
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(250,247,242,0.92);
+      backdrop-filter: blur(18px);
+      border-bottom: 1px solid var(--line);
+    }
+    nav ul {
+      display: flex;
+      justify-content: center;
+      gap: 30px;
+      list-style: none;
+      padding: 18px 24px;
+      flex-wrap: wrap;
+    }
+    nav a {
+      color: var(--ink-soft);
+      text-decoration: none;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 2.2px;
+      text-transform: uppercase;
+    }
+
+    section { padding: 96px 24px; }
+    .section-label {
+      font-size: 0.72rem;
+      font-weight: 800;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 12px;
+    }
+    .section-title {
+      font-family: 'Cormorant Garamond', serif;
+      color: var(--ink);
+      font-size: clamp(2.2rem, 4.4vw, 3.6rem);
+      font-weight: 300;
+      line-height: 1.08;
+      letter-spacing: -0.02em;
+      margin-bottom: 18px;
+      max-width: 820px;
+    }
+    .section-intro {
+      max-width: 720px;
+      color: var(--text-light);
+      font-size: 1rem;
+      line-height: 1.75;
+      font-weight: 300;
+      margin-bottom: 46px;
+    }
+
+    .overview {
+      background: var(--ink);
+      color: var(--white);
+      padding: 58px 24px;
+    }
+    .overview-grid {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 28px;
+      text-align: center;
+    }
+    .overview-item .num {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2.6rem;
+      font-weight: 700;
+      color: var(--gold-soft);
+      line-height: 1;
+    }
+    .overview-item .label {
+      margin-top: 9px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.52);
+    }
+
+    .problem-grid,
+    .card-grid,
+    .tier-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 26px;
+    }
+
+    .card,
+    .problem-card,
+    .tier-card {
+      background: var(--white);
+      border: 1px solid rgba(15,23,42,0.06);
+      box-shadow: 0 8px 30px var(--shadow);
+      border-radius: 6px;
+      padding: 30px;
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+    .card:hover,
+    .problem-card:hover,
+    .tier-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 16px 44px rgba(15,23,42,0.12);
+    }
+
+    .card h3,
+    .problem-card h3,
+    .tier-card h3 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.55rem;
+      color: var(--ink);
+      font-weight: 600;
+      margin-bottom: 10px;
+    }
+    .card p,
+    .problem-card p,
+    .tier-card p,
+    .tier-card li {
+      color: var(--text-light);
+      font-size: 0.93rem;
+      line-height: 1.72;
+      font-weight: 300;
+    }
+
+    .badge {
+      display: inline-block;
+      background: rgba(201,162,39,0.12);
+      color: var(--gold);
+      border: 1px solid rgba(201,162,39,0.20);
+      font-size: 0.66rem;
+      font-weight: 800;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      padding: 6px 10px;
+      border-radius: 999px;
+      margin-bottom: 18px;
+    }
+
+    .dark-section {
+      background: linear-gradient(135deg, var(--ink) 0%, #111827 100%);
+      color: var(--white);
+      position: relative;
+      overflow: hidden;
+    }
+    .dark-section .section-title { color: var(--white); }
+    .dark-section .section-intro { color: rgba(255,255,255,0.58); }
+    .dark-section .card {
+      background: rgba(255,255,255,0.045);
+      border-color: rgba(255,255,255,0.09);
+      box-shadow: none;
+    }
+    .dark-section .card h3 { color: var(--white); }
+    .dark-section .card p { color: rgba(255,255,255,0.62); }
+
+    .flow-diagram {
+      margin-top: 20px;
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 14px;
+      align-items: stretch;
+    }
+    .flow-step {
+      background: var(--white);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 22px 18px;
+      position: relative;
+      min-height: 138px;
+    }
+    .flow-step:not(:last-child)::after {
+      content: '→';
+      position: absolute;
+      right: -15px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--gold);
+      font-weight: 800;
+      font-size: 1.2rem;
+      z-index: 2;
+    }
+    .flow-step .step-num {
+      color: var(--gold);
+      font-size: 0.7rem;
+      font-weight: 800;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+    .flow-step h4 {
+      color: var(--ink);
+      font-size: 1rem;
+      font-weight: 700;
+      margin-bottom: 7px;
+    }
+    .flow-step p {
+      color: var(--text-light);
+      font-size: 0.82rem;
+      line-height: 1.5;
+      font-weight: 300;
+    }
+
+    .quote-band {
+      background: var(--mist);
+      padding: 70px 24px;
+      text-align: center;
+    }
+    .quote-band blockquote {
+      max-width: 920px;
+      margin: 0 auto;
+      font-family: 'Cormorant Garamond', serif;
+      color: var(--ink);
+      font-size: clamp(2rem, 4vw, 3.3rem);
+      font-weight: 300;
+      line-height: 1.14;
+      letter-spacing: -0.02em;
+    }
+    .quote-band p {
+      margin-top: 18px;
+      color: var(--text-light);
+      font-size: 0.86rem;
+      font-weight: 700;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+    }
+
+    .tier-card.featured {
+      border: 1px solid rgba(201,162,39,0.45);
+      box-shadow: 0 18px 54px rgba(201,162,39,0.15);
+      position: relative;
+    }
+    .tier-card .price {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2.1rem;
+      color: var(--ink);
+      font-weight: 700;
+      margin: 10px 0 18px;
+    }
+    .tier-card ul { list-style: none; display: grid; gap: 10px; margin-top: 18px; }
+    .tier-card li::before { content: '✓'; color: var(--sage); font-weight: 800; margin-right: 8px; }
+
+    .naming-system {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 26px;
+      align-items: stretch;
+    }
+
+    .brand-card {
+      background: var(--white);
+      border: 1px solid var(--line);
+      box-shadow: 0 8px 30px var(--shadow);
+      border-radius: 6px;
+      padding: 34px;
+      min-height: 260px;
+    }
+    .brand-card .mini-logo {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+    .brand-card h3 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2.2rem;
+      color: var(--ink);
+      margin-bottom: 10px;
+    }
+    .brand-card p {
+      color: var(--text-light);
+      line-height: 1.72;
+      font-weight: 300;
+    }
+
+    footer {
+      background: var(--ink);
+      color: rgba(255,255,255,0.52);
+      padding: 58px 24px;
+      text-align: center;
+      font-size: 0.86rem;
+      line-height: 1.8;
+    }
+    footer strong { color: var(--gold-soft); }
+
+    @media (max-width: 900px) {
+      .flow-diagram { grid-template-columns: 1fr; }
+      .flow-step:not(:last-child)::after { content: '↓'; right: 50%; top: auto; bottom: -22px; transform: translateX(50%); }
+      .naming-system { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 640px) {
+      .brand-lockup { flex-direction: column; gap: 10px; }
+      section { padding: 72px 20px; }
+      .hero { min-height: 88vh; }
+      nav ul { gap: 15px; }
+      nav a { font-size: 0.66rem; letter-spacing: 1.5px; }
+    }
+  </style>
+</head>
+<body>
+
+<section class="hero">
+  <div class="container">
+    <div class="brand-lockup">
+      <svg class="logo-mark" viewBox="0 0 130 82" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="LeaseFlow logo mark">
+        <path d="M8 58C27 23 57 20 76 39C88 51 76 65 62 58C49 52 55 31 81 25C98 21 112 28 122 41" stroke="#C9A227" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M109 23L123 41L101 45" stroke="#C9A227" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      <div class="brand-name">LeaseFlow</div>
+    </div>
+
+    <div class="hero-kicker">Lead-to-Lease Conversion Systems · Powered by Flow AI</div>
+    <h1>We fix what happens after the lead comes in.</h1>
+    <p>LeaseFlow is the conversion layer inside existing PMS and CRM systems. Not marketing. Not a CRM replacement. We make sure leads are followed up with, nurtured, recovered, and moved toward tours and leases.</p>
+
+    <div class="hero-actions">
+      <a class="button primary" href="#model">View the Model</a>
+      <a class="button secondary" href="#tiers">Pricing Tiers</a>
+    </div>
+  </div>
+</section>
+
+<nav>
+  <ul>
+    <li><a href="#model">Model</a></li>
+    <li><a href="#tiers">Tiers</a></li>
+    <li><a href="#revenue">Revenue</a></li>
+    <li><a href="#pitch">Pitch</a></li>
+    <li><a href="#edge">Edge</a></li>
+  </ul>
+</nav>
+
+<div class="overview">
+  <div class="overview-grid">
+    <div class="overview-item">
+      <div class="num">Lead</div>
+      <div class="label">Comes In</div>
+    </div>
+    <div class="overview-item">
+      <div class="num">CRM</div>
+      <div class="label">Gets Organized</div>
+    </div>
+    <div class="overview-item">
+      <div class="num">Flow AI</div>
+      <div class="label">Automates Follow-Up</div>
+    </div>
+    <div class="overview-item">
+      <div class="num">Team</div>
+      <div class="label">Works the Lead</div>
+    </div>
+    <div class="overview-item">
+      <div class="num">Lease</div>
+      <div class="label">Conversion Outcome</div>
+    </div>
+  </div>
+</div>
+
+<section id="model">
+  <div class="container">
+    <div class="section-label">The Model</div>
+    <h2 class="section-title">Simple, scalable, and easy for existing clients to understand.</h2>
+    <p class="section-intro">LeaseFlow focuses on the highest-value gap in the leasing process: what happens after the lead enters systems like Knock, AppFolio, Yardi, Funnel, or other PMS and CRM platforms.</p>
+
+    <div class="card-grid">
+      <div class="card">
+        <span class="badge">Not Marketing</span>
+        <h3>After the Lead</h3>
+        <p>Impactful or other channels can generate demand. LeaseFlow protects that demand by making sure the lead is actually worked after it enters the system.</p>
+      </div>
+      <div class="card">
+        <span class="badge">Not a CRM Replacement</span>
+        <h3>Inside Existing Systems</h3>
+        <p>LeaseFlow works within the tools properties already use, including Knock, AppFolio, Yardi, Funnel, and other leasing platforms.</p>
+      </div>
+      <div class="card">
+        <span class="badge">Core Offer</span>
+        <h3>Conversion Layer</h3>
+        <p>We improve follow-up sequences, routing, automation, missed lead recovery, leasing team workflows, and lead-to-lease accountability.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="quote-band">
+  <blockquote>We don’t generate leads — we make sure they turn into leases.</blockquote>
+  <p>Use This Everywhere</p>
+</section>
+
+<section id="tiers">
+  <div class="container">
+    <div class="section-label">Pricing Tiers</div>
+    <h2 class="section-title">Three highly sellable packages built for per-property recurring revenue.</h2>
+    <p class="section-intro">The model starts with an easy yes, expands into a monthly conversion engine, and can grow into a fully managed lead-to-lease system for lease-ups and larger portfolios.</p>
+
+    <div class="tier-grid">
+      <div class="tier-card">
+        <span class="badge">Tier 1 · Easy Yes</span>
+        <h3>Foundation</h3>
+        <div class="price">$299–$500/mo</div>
+        <p>For properties that need the basics fixed so every lead actually gets worked.</p>
+        <ul>
+          <li>CRM audit for Knock, AppFolio, Yardi, Funnel, or similar systems</li>
+          <li>Follow-up sequence setup for email and SMS</li>
+          <li>Lead routing fixes</li>
+          <li>Basic automation rules</li>
+          <li>No-lead-left-untouched workflow</li>
+        </ul>
+      </div>
+
+      <div class="tier-card featured">
+        <span class="badge">Tier 2 · Sweet Spot</span>
+        <h3>Conversion Engine</h3>
+        <div class="price">$750–$1,250/mo</div>
+        <p>The core LeaseFlow offer. This turns the CRM into a leasing machine.</p>
+        <ul>
+          <li>Everything in Foundation</li>
+          <li>Flow AI automation</li>
+          <li>Instant response workflows</li>
+          <li>Lead nurture sequences</li>
+          <li>Tour follow-up automation</li>
+          <li>Missed lead recovery flows</li>
+          <li>Leasing team performance tuning</li>
+          <li>Monthly reporting on response time, follow-up rate, and lead → tour → lease improvements</li>
+        </ul>
+      </div>
+
+      <div class="tier-card">
+        <span class="badge">Tier 3 · High Value</span>
+        <h3>Fully Managed AI Leasing</h3>
+        <div class="price">$1,500–$3,000+/mo</div>
+        <p>For lease-ups, high-priority assets, or portfolios that want the full system managed.</p>
+        <ul>
+          <li>Everything in Conversion Engine</li>
+          <li>AI leasing assistant with Flow AI fully deployed</li>
+          <li>Ongoing weekly optimization</li>
+          <li>Custom workflows per property</li>
+          <li>A/B testing for messaging</li>
+          <li>Integration strategy across systems</li>
+          <li>Executive reporting for ownership</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="revenue" class="dark-section">
+  <div class="container">
+    <div class="section-label">Bonus Revenue</div>
+    <h2 class="section-title">Setup fees and portfolio pricing make the model sticky.</h2>
+    <p class="section-intro">The service is operationally valuable because CRM cleanup is messy, follow-up logic takes real work, and once LeaseFlow is inside the workflow, it becomes hard to remove.</p>
+
+    <div class="card-grid">
+      <div class="card">
+        <h3>Setup Fee</h3>
+        <p><strong style="color:#E4C76D;">$500–$2,000 per property</strong><br>Use this for initial CRM cleanup, workflow setup, automation rules, lead routing fixes, and launch configuration.</p>
+      </div>
+      <div class="card">
+        <h3>Portfolio Pricing</h3>
+        <p>For larger clients, discount slightly by 10–20% while locking in recurring contracts across multiple properties.</p>
+      </div>
+      <div class="card">
+        <h3>Retention Advantage</h3>
+        <p>LeaseFlow sits deep inside leasing operations, ties directly to revenue, and becomes part of how the property team works every lead.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="pitch">
+  <div class="container">
+    <div class="section-label">Current Client Pitch</div>
+    <h2 class="section-title">Keep it simple: leads are coming in, but follow-up is where leases are won or lost.</h2>
+    <p class="section-intro">This pitch plugs directly into your existing client base because you already drive traffic, see performance, and know where prospects drop off.</p>
+
+    <div class="brand-card" style="max-width: 900px;">
+      <h3>Subject: Quick win for improving leasing performance</h3>
+      <p style="margin-top: 18px;">Hey [Name],</p>
+      <p style="margin-top: 14px;">We’ve been seeing a consistent issue across properties — leads are coming in, but the follow-up inside the CRM isn’t always consistent, which is where a lot of leases are won or lost.</p>
+      <p style="margin-top: 14px;">We just launched something called <strong style="color: var(--ink);">LeaseFlow</strong>, which focuses specifically on what happens after the lead — inside systems like Knock and AppFolio.</p>
+      <p style="margin-top: 14px;">It handles immediate follow-up, lead nurturing, missed lead recovery, and leasing workflow automation.</p>
+      <p style="margin-top: 14px;">It’s been a really strong complement to the traffic we’re already driving.</p>
+      <p style="margin-top: 14px;">Happy to run a quick audit on one property and show you where opportunities are.</p>
+    </div>
+  </div>
+</section>
+
+<section id="edge" class="dark-section">
+  <div class="container">
+    <div class="section-label">How You Win</div>
+    <h2 class="section-title">No one else connects traffic → CRM → leasing performance the way you can.</h2>
+    <p class="section-intro">This is the strategic advantage. You already understand the marketing side and the performance side. LeaseFlow extends that into the operational layer where leases are actually won.</p>
+
+    <div class="card-grid">
+      <div class="card">
+        <h3>You Drive Traffic</h3>
+        <p>You already manage SEO, Google Ads, social ads, and lead generation channels for multifamily clients.</p>
+      </div>
+      <div class="card">
+        <h3>You See Performance</h3>
+        <p>You already understand lead quality, conversion data, occupancy pressure, and where clients need better results.</p>
+      </div>
+      <div class="card">
+        <h3>You Know Where Leads Drop</h3>
+        <p>LeaseFlow closes the gap between marketing performance and onsite leasing execution.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="container">
+    <div class="section-label">Final Take</div>
+    <h2 class="section-title">Name, product, offer, pricing, and pitch are all aligned.</h2>
+    <p class="section-intro">This is a high-margin, high-retention service that can realistically become a meaningful recurring revenue channel because it is tied directly to leasing outcomes.</p>
+
+    <div class="naming-system">
+      <div class="brand-card">
+        <div class="mini-logo">
+          <svg width="48" height="32" viewBox="0 0 130 82" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M8 58C27 23 57 20 76 39C88 51 76 65 62 58C49 52 55 31 81 25C98 21 112 28 122 41" stroke="#C9A227" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M109 23L123 41L101 45" stroke="#C9A227" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <strong>Primary Brand</strong>
+        </div>
+        <h3>LeaseFlow</h3>
+        <p>The customer-facing company and service focused on lead-to-lease conversion systems.</p>
+      </div>
+
+      <div class="brand-card">
+        <div class="mini-logo">
+          <svg width="48" height="32" viewBox="0 0 130 82" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M8 58C27 23 57 20 76 39C88 51 76 65 62 58C49 52 55 31 81 25C98 21 112 28 122 41" stroke="#2E7D6B" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M109 23L123 41L101 45" stroke="#2E7D6B" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <strong>Product Layer</strong>
+        </div>
+        <h3>Flow AI</h3>
+        <p>The AI-powered automation, monitoring, and workflow intelligence layer inside LeaseFlow.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p>
+    <strong>LeaseFlow</strong> · Lead-to-Lease Conversion Systems Powered by Flow AI<br>
+    We fix what happens after the lead comes in.
+  </p>
+</footer>
+
+</body>
+</html>
